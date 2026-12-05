@@ -1,11 +1,15 @@
 # MetaMe downloads
 
-Installers for MetaMe, a private identity wallet for Windows, macOS and Linux.
+Installers for MetaMe, which governs the AI agents on your computer, for Windows, macOS and Linux. Risky actions wait for your OK, and every decision is recorded.
 
-**Download page:** https://chevy30731.github.io/metame-releases/
+**Download page, with setup steps:** https://chevy30731.github.io/metame-releases/
 
-This repository holds release builds only. MetaMe's source code isn't public yet.
+Each release has:
+- the MetaMe installers;
+- `metame-mcp-<version>.zip`, the agent connector, which puts MetaMe in front of the MCP tool servers your agent apps use. It's free to use with MetaMe under the `LICENSE` inside the zip.
 
-MetaMe is early-access software. It hasn't had an independent security audit, and the installers aren't code-signed yet. Every release lists the SHA-256 of each installer in `SHA256SUMS.txt`.
+This repository holds release builds only. The app's source code isn't public.
 
-Found a problem? [Open an issue](https://github.com/chevy30731/metame-releases/issues/new).
+MetaMe is early-access software. It hasn't had an independent security audit, and the installers aren't code-signed yet. Every release lists the SHA-256 of each file in `SHA256SUMS.txt`.
+
+Found a problem, or want help setting it up? [Open an issue](https://github.com/chevy30731/metame-releases/issues/new).

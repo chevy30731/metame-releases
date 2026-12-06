@@ -228,6 +228,30 @@ h4 { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: u
 .help { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 16px 18px; font-size: 15px; color: var(--muted); }
 .help strong { color: var(--text); }
 
+/* Plans */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+.plan { border: 1px solid var(--line-soft); border-radius: 14px; background: var(--surface); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.plan.plan-pro { border-color: var(--brass-deep); }
+.plan h3 { font-family: var(--f-display); font-size: 21px; font-weight: 600; margin: 0; }
+.price { margin: 0; font-family: var(--f-display); font-size: 30px; font-weight: 600; }
+.price span { font-family: inherit; font-size: 15px; font-weight: 400; color: var(--muted); }
+.plan ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; flex: 1; }
+.plan li { position: relative; padding-left: 22px; }
+.plan li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+.buy {
+  display: block; text-align: center; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 12px 16px;
+  background: var(--brass); color: var(--on-brass); transition: background .15s ease;
+}
+.buy:hover { background: var(--brass-hi); color: var(--on-brass); }
+.buy.secondary { background: none; color: var(--text); border: 1px solid var(--line); }
+.buy.secondary:hover { border-color: var(--brass-deep); color: var(--text); }
+.buy-note { margin: 0; font-size: 13.5px; color: var(--muted); }
+.howlic { margin-top: 20px; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--surface); padding: 22px; }
+.howlic h3 { font-family: var(--f-display); font-size: 19px; font-weight: 600; margin: 0 0 12px; }
+.howlic ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--muted); }
+.howlic strong { color: var(--text); }
+
 /* The one rule */
 .rule {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: start;
@@ -368,6 +392,56 @@ h4 { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: u
       </div>
     </section>
 
+    <section class="section" id="pro" aria-labelledby="pro-h">
+      <div class="sec-head">
+        <h2 id="pro-h">Free, Pro and Business</h2>
+        <p class="sec-note">Prices in US dollars</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <ul>
+            <li>1 connected agent</li>
+            <li>Every rule, approval and log entry</li>
+            <li>The agent connector</li>
+          </ul>
+          <a class="buy secondary" href="#install">Download free</a>
+        </div>
+        <div class="plan plan-pro">
+          <h3>MetaMe Pro</h3>
+          <p class="price">$79 <span>a year</span></p>
+          <ul>
+            <li>As many connected agents as you need</li>
+            <li>Agents you connect keep working, even if you don't renew</li>
+            <li>One license for your own computers</li>
+          </ul>
+          <a class="buy" id="buy-pro" href="https://github.com/chevy30731/metame-releases/issues/new?title=MetaMe%20Pro">Buy MetaMe Pro</a>
+          <p class="buy-note" id="buy-note" hidden></p>
+        </div>
+        <div class="plan">
+          <h3>Business</h3>
+          <p class="price">$20 <span>per user a month</span></p>
+          <ul>
+            <li>Everything in Pro, for your whole team</li>
+            <li>One license file in your company's name</li>
+            <li>From 25 users, invoiced by contract</li>
+          </ul>
+          <a class="buy secondary" id="ask-business" href="https://github.com/chevy30731/metame-releases/issues/new?title=Business%20license">Ask about Business</a>
+        </div>
+      </div>
+      <div class="howlic">
+        <h3>How the license works</h3>
+        <ul>
+          <li>After you buy, you'll get a license file by email, usually within one business day.</li>
+          <li>In MetaMe, go to Home, and under <strong>Your plan</strong> click <strong>Add license</strong> and choose the file.</li>
+          <li>MetaMe checks it on your own computer. There's no account, and nothing is sent anywhere.</li>
+          <li>It lasts a year. If you don't renew, the agents you already connected keep working; you just can't connect more than the free version allows.</li>
+          <li>Not happy with it? Ask for a full refund within 14 days of buying.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section rule" aria-labelledby="rule-h">
       <div>
         <p class="eyebrow">Before you start</p>
@@ -425,7 +499,7 @@ h4 { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: u
 
 <script>
 /*RELEASE:BEGIN*/
-const RELEASE = {"version":"0.2.1","tag":"v0.2.1","date":"2026-12-05","repo":"chevy30731/metame-releases","files":[{"os":"linux","file":"MetaMe-0.2.1-1.x86_64.rpm","size":12113127,"sha256":"24371c9cc29e7a5fd615684ff5176b2b4de831d1f9b95ca67029c81b46e593ff"},{"os":"linux","file":"MetaMe_0.2.1_amd64.AppImage","size":89299448,"sha256":"37a9c2287ba1267dc07d34977f44ec699978d1e9bf0054b1a7a67c88413dcd18"},{"os":"linux","file":"MetaMe_0.2.1_amd64.deb","size":12113720,"sha256":"d913f5a036557ce8283128a62f5589fd15decbeb3c30fdfb875e36e9e22f5eeb"},{"os":"macos","file":"MetaMe_0.2.1_universal.dmg","size":22058632,"sha256":"a7ecb0078270b454c3e0b716197a1503f3b0577f371323ed434a0a5d91766daf"},{"os":"windows","file":"MetaMe_0.2.1_x64-setup.exe","size":6915018,"sha256":"d731f16050456e7774f99732ccf3103944ad2ecbd2224ddbc37dc1d04aaef8ce"},{"os":"windows","file":"MetaMe_0.2.1_x64_en-US.msi","size":9871360,"sha256":"0598bc24f01ec953fe902bb8e72529a58e97c281032bbacbc33acdc3b849a6d7"},{"os":"connector","file":"metame-mcp-0.2.1.zip","size":23826,"sha256":"72673bf8c2106ccefcaed6bd0a7685b2967a8a3f3795d1ab48cce5b4d29187e9"}]};
+const RELEASE = {"version":"0.2.2","tag":"v0.2.2","date":"2026-12-06","repo":"chevy30731/metame-releases","files":[{"os":"linux","file":"MetaMe-0.2.2-1.x86_64.rpm","size":12141717,"sha256":"c5358e6e05b05ed95cbcebb52d1a529309e9da89ff36cbd5db14235531743822"},{"os":"linux","file":"MetaMe_0.2.2_amd64.AppImage","size":89315832,"sha256":"1a7514de93ce0f7ee436ba9c6782d4eaad1c850c640e88b40a74fb9ea6e33e20"},{"os":"linux","file":"MetaMe_0.2.2_amd64.deb","size":12140964,"sha256":"c1dc830097e0d9d14e603ac1d049d323ee56e9ba19492273a9904dbaedd5a90d"},{"os":"macos","file":"MetaMe_0.2.2_universal.dmg","size":22113042,"sha256":"b4352b6caa4a11a48c2f3f1f359056711890b15725137989720e52c231501c8d"},{"os":"windows","file":"MetaMe_0.2.2_x64-setup.exe","size":6928082,"sha256":"935a413c14ceb5c70904c1f2137bf9ec515743a96c01c74075ff68d477942a8f"},{"os":"windows","file":"MetaMe_0.2.2_x64_en-US.msi","size":9887744,"sha256":"4347eec39e840bdd870f88230421dcf1ee88ab50da8667b92b217a76a07a82ac"},{"os":"connector","file":"metame-mcp-0.2.2.zip","size":23826,"sha256":"94eb18b09caee42c9af3ce2d6e17811ac1f0e3b2384535dcf680f2e3625821af"}]};
 /*RELEASE:END*/
 
 (function () {
@@ -555,6 +629,19 @@ const RELEASE = {"version":"0.2.1","tag":"v0.2.1","date":"2026-12-05","repo":"ch
     ' · <a href="' + esc(sums) + '">SHA256SUMS.txt</a>';
   document.getElementById("platforms").innerHTML = ORDER.map(card).join("");
   document.getElementById("help-link").href = base + "/issues/new?title=" + encodeURIComponent("Setup help");
+  document.getElementById("ask-business").href = base + "/issues/new?title=" + encodeURIComponent("Business license");
+  // Online checkout for MetaMe Pro. Until it's set, buyers open a request instead.
+  const CHECKOUT_URL = "";
+  const buy = document.getElementById("buy-pro");
+  const buyNote = document.getElementById("buy-note");
+  if (CHECKOUT_URL) {
+    buy.href = CHECKOUT_URL;
+  } else {
+    buy.href = base + "/issues/new?title=" + encodeURIComponent("MetaMe Pro");
+    buy.textContent = "Ask to buy MetaMe Pro";
+    buyNote.textContent = "Online checkout opens soon. Until then, open a request and I'll reply with how to pay. Requests are public, so leave out private details.";
+    buyNote.hidden = false;
+  }
   const connectorList = document.getElementById("connector-files");
   const connectorFiles = filesFor("connector");
   if (connectorFiles.length) connectorList.innerHTML = connectorFiles.map(fileRow).join("");
